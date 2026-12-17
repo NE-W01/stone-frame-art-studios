@@ -1,0 +1,175 @@
+/* ===== 1. COLOURS AND FONTS ===== */
+:root {
+  --ink: #14123a;           /* deep indigo, almost black: text and footer */
+  --indigo: #2e2b7a;        /* main brand colour */
+  --celadon: #9fc9b0;       /* soft green accent */
+  --celadon-light: #e4eee8; /* faint green tint for one section */
+  --paper: #f1f2f3;         /* light ash page background */
+  --ash-dark: #dcdee1;      /* darker ash for placeholders */
+  --line: #c9ccd1;          /* thin grey lines */
+  --heading: "Cormorant Garamond", Georgia, serif;
+  --body: "Jost", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; font-family: var(--body); font-size: 1.05rem; line-height: 1.75; color: var(--ink); background: var(--paper); }
+
+h1, h2, h3 { font-family: var(--heading); font-weight: 400; line-height: 1.1; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: 1.5rem; font-weight: 500; }
+h2::after { content: ""; display: block; width: 56px; height: 1px; background: var(--indigo); margin-top: 1rem; }
+
+a { color: var(--indigo); }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+
+/* ===== 2. BUTTONS ===== */
+button, .btn {
+  font: inherit; font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+  display: inline-block; cursor: pointer;
+  padding: 0.85rem 1.7rem;
+  border: 1px solid var(--ink); border-radius: 0;
+  background: transparent; color: var(--ink);
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+button:hover, .btn:hover { background: var(--ink); color: #fff; }
+.btn-primary, .add-to-cart { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+.btn-primary:hover, .add-to-cart:hover { background: var(--ink); border-color: var(--ink); }
+.button-group { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+/* ===== 3. HEADER AND NAVIGATION ===== */
+#site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  padding: 1.1rem max(1.5rem, calc((100% - 1100px) / 2));
+  background: rgba(241, 242, 243, 0.96);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-family: var(--heading); font-size: 1.7rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+#main-nav ul { display: flex; flex-wrap: wrap; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+#main-nav a {
+  display: block; padding: 0.3rem 0;
+  font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--ink);
+  border-bottom: 1px solid transparent;
+}
+#main-nav a:hover, #main-nav a[aria-current="page"] { border-bottom-color: var(--indigo); }
+#cart-toggle { padding: 0.55rem 1.1rem; }
+#menu-toggle { display: none; } /* the menu button is not needed yet */
+
+/* ===== 4. PAGE SECTIONS ===== */
+main > section { padding: 6rem max(1.5rem, calc((100% - 1100px) / 2)); }
+
+/* title band at the top of the shop, custom and about pages */
+#shop-intro, #custom-intro, #about-intro { padding-top: 4.5rem; padding-bottom: 3rem; border-bottom: 1px solid var(--line); }
+#shop-intro h1, #custom-intro h1, #about-intro h1 { font-size: clamp(2.8rem, 6vw, 4.5rem); margin: 0; }
+#shop-intro p { margin: 1rem 0 0; max-width: 52ch; }
+
+/* ===== 5. HOME PAGE ===== */
+/* dark indigo hero with a thin celadon line inside, like a picture frame */
+#home { position: relative; padding: 9rem max(1.5rem, calc((100% - 1100px) / 2)); text-align: center; background: var(--ink); color: var(--paper); }
+#home::before { content: ""; position: absolute; inset: 1.5rem; border: 1px solid rgba(159, 201, 176, 0.55); pointer-events: none; }
+#home h1, #home p, #home .button-group { position: relative; max-width: 760px; margin-inline: auto; }
+#home p { font-size: 1.2rem; color: var(--celadon-light); }
+#home .button-group { justify-content: center; }
+#home .btn { border-color: var(--paper); color: var(--paper); }
+#home .btn:hover { background: var(--paper); color: var(--ink); }
+#home .btn-primary { background: var(--celadon); border-color: var(--celadon); color: var(--ink); }
+#home .btn-primary:hover { background: var(--paper); border-color: var(--paper); }
+
+.make-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 3rem; margin-top: 3rem; }
+.make-card { padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+
+/* ===== 6. SHOP: PRODUCT CARDS ===== */
+#tshirts { background: #fff; }
+#pick-design { background: var(--celadon-light); }
+
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 2rem 0 0; }
+.filters label { margin: 0; }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem 2rem; margin-top: 3rem; }
+
+/* each image sits in a white "mat", like a framed print */
+.product-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; padding: 0.75rem; background: #fff; border: 1px solid var(--line); margin-bottom: 1rem; }
+#tshirts .product-card img { background: var(--paper); }
+.product-card h3 { margin-bottom: 0.25rem; }
+.product-desc { margin: 0 0 0.5rem; font-size: 0.95rem; color: #55557a; }
+.price { font-family: var(--heading); font-size: 1.4rem; font-weight: 500; color: var(--indigo); margin: 0.25rem 0 0.5rem; }
+.product-card .add-to-cart { width: 100%; margin-top: 1.25rem; }
+.hint { font-size: 0.9rem; color: #55557a; }
+
+/* ===== 7. FORMS ===== */
+label { display: block; margin: 1rem 0 0.3rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+input, select, textarea { font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); max-width: 100%; }
+input:focus, select:focus, textarea:focus { border-color: var(--indigo); }
+form input:not([type="radio"]):not([type="checkbox"]):not([type="file"]), form textarea, form select, .product-card select, .product-card input { width: 100%; }
+input[type="radio"] { width: auto; margin-right: 0.5rem; }
+
+fieldset { background: #fff; border: 1px solid var(--line); padding: 1.25rem 1.5rem 1.5rem; margin: 0 0 2rem; }
+legend { font-family: var(--heading); font-size: 1.4rem; font-style: italic; padding: 0 0.6rem; }
+#pick-design-form, #custom-order-form, #contact-form { max-width: 760px; margin-top: 2rem; }
+#custom-preview { max-width: 240px; margin-top: 1rem; padding: 0.5rem; background: #fff; border: 1px solid var(--line); }
+#custom-message, #contact-status { font-weight: 500; }
+
+.design-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; }
+.design-option { margin: 0; padding: 0.5rem; text-align: center; text-transform: none; letter-spacing: 0; font-size: 0.95rem; cursor: pointer; background: var(--paper); border: 1px solid var(--line); }
+.design-option img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--ash-dark); margin-bottom: 0.4rem; }
+.design-option:has(input:checked) { border-color: var(--indigo); outline: 2px solid var(--indigo); }
+
+/* ===== 8. ABOUT, STEPS AND CONTACT ===== */
+#about img { max-width: 400px; margin-bottom: 2rem; padding: 0.75rem; background: #fff; border: 1px solid var(--line); }
+#about p { max-width: 60ch; }
+
+#how-it-works { background: var(--indigo); color: var(--paper); }
+#how-it-works h2::after { background: var(--celadon); }
+#how-it-works ol { max-width: 640px; padding-left: 1.5rem; margin-top: 2rem; }
+#how-it-works li { margin-bottom: 1rem; font-family: var(--heading); font-size: 1.5rem; }
+
+address { font-style: normal; margin-top: 3rem; line-height: 2; }
+
+/* ===== 9. CART DRAWER, CHECKOUT AND POP-UP MESSAGE ===== */
+#cart-overlay { position: fixed; inset: 0; z-index: 20; background: rgba(20, 18, 58, 0.45); }
+#cart-drawer {
+  position: fixed; top: 0; right: 0; z-index: 30;
+  width: min(420px, 100%); height: 100%; padding: 1.5rem; overflow-y: auto;
+  background: var(--paper); border-left: 1px solid var(--line);
+  transform: translateX(100%); visibility: hidden;
+  transition: transform 0.35s, visibility 0.35s;
+}
+#cart-drawer.open { transform: translateX(0); visibility: visible; } /* JavaScript adds the class "open" */
+.cart-header { display: flex; justify-content: space-between; align-items: center; }
+.cart-header h2::after { display: none; }
+#cart-items { list-style: none; padding: 0; }
+#cart-items li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.cart-footer button { margin: 0.5rem 0.5rem 0 0; }
+
+dialog { width: min(520px, 92%); padding: 2rem; border: none; background: var(--paper); box-shadow: 0 25px 70px rgba(20, 18, 58, 0.35); }
+dialog::backdrop { background: rgba(20, 18, 58, 0.55); }
+
+#toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 40; padding: 0.8rem 1.6rem; background: var(--ink); color: var(--paper); font-size: 0.9rem; letter-spacing: 0.04em; }
+
+/* ===== 10. FOOTER ===== */
+#site-footer { padding: 3rem 1.5rem; text-align: center; background: var(--ink); color: var(--celadon-light); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+#site-footer p { margin: 0; }
+
+/* ===== 11. PHONES AND ACCESSIBILITY ===== */
+@media (max-width: 700px) {
+  main > section { padding-top: 4rem; padding-bottom: 4rem; }
+  #site-header { padding: 0.9rem 1rem; }
+  #main-nav ul { gap: 1.1rem; }
+  #home { padding-top: 6rem; padding-bottom: 6rem; }
+  #home::before { inset: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ===== 12. CART LINES (quantity buttons) ===== */
+#cart-items button { padding: 0.3rem 0.75rem; }
+.cart-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+.cart-price { margin-left: auto; font-family: var(--heading); font-size: 1.25rem; color: var(--indigo); }
+#cart-items .hint { margin: 0.15rem 0 0; }

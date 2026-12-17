@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | STONE FRAME STUDIOS</title>
+  <meta name="description" content="Browse original art, art t-shirts, and pick a design to print on the item you want.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Our own files -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body id="page-shop">
+
+  <header id="site-header">
+    <a href="index.html" class="logo">STONE FRAME STUDIOS</a>
+
+    <nav id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" aria-current="page">Shop</a></li>
+        <li><a href="custom-order.html">Custom Orders</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <button id="cart-toggle" type="button" aria-label="Open cart">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+    <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  </header>
+
+  <main id="main">
+
+    <section id="shop-intro">
+      <h1>Shop</h1>
+      <p>Pick something ready-made, or choose a design and the item you want it printed on.</p>
+    </section>
+
+    <section id="shop-art">
+      <h2>Shop art</h2>
+      <p>Ready-made pieces, available to order as they are.</p>
+
+      <div class="filters">
+        <label for="art-search">Search</label>
+        <input type="search" id="art-search" placeholder="Search artwork">
+
+        <label for="art-category">Category</label>
+        <select id="art-category">
+          <option value="all">All</option>
+          <option value="painting">Paintings</option>
+          <option value="print">Prints</option>
+          <option value="digital">Digital art</option>
+          <option value="sketch">Sketches</option>
+        </select>
+
+        <label for="art-sort">Sort by</label>
+        <select id="art-sort">
+          <option value="default">Featured</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="art-grid">
+
+        <!-- Product card: copy this block for each artwork. -->
+        <article class="product-card" data-id="art-001" data-name="Sunset Over the Coast" data-price="120" data-category="painting" data-type="art">
+          <img src="images/art-001.jpg" alt="Painting of a sunset over the coast" width="400" height="400">
+          <h3>Sunset Over the Coast</h3>
+          <p class="product-desc">Acrylic on canvas, 60 × 80 cm.</p>
+          <p class="price">GH₵120</p>
+          <label for="size-art-001">Size</label>
+          <select id="size-art-001" class="option-size">
+            <option value="original">Original (60 × 80 cm)</option>
+            <option value="print-a3">Print A3</option>
+            <option value="print-a2">Print A2</option>
+          </select>
+          <button type="button" class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card" data-id="art-002" data-name="City Lines" data-price="45" data-category="print" data-type="art">
+          <img src="images/art-002.jpg" alt="Black and white line drawing of a city skyline" width="400" height="400">
+          <h3>City Lines</h3>
+          <p class="product-desc">Ink illustration, printed on matte paper.</p>
+          <p class="price">GH₵45</p>
+          <label for="size-art-002">Size</label>
+          <select id="size-art-002" class="option-size">
+            <option value="a4">A4</option>
+            <option value="a3">A3</option>
+            <option value="a2">A2</option>
+          </select>
+          <button type="button" class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card" data-id="art-003" data-name="Neon Bloom" data-price="30" data-category="digital" data-type="art">
+          <img src="images/art-003.jpg" alt="Digital illustration of glowing flowers" width="400" height="400">
+          <h3>Neon Bloom</h3>
+          <p class="product-desc">Digital artwork, delivered as a high-resolution file or print.</p>
+          <p class="price">GH₵30</p>
+          <label for="size-art-003">Format</label>
+          <select id="size-art-003" class="option-size">
+            <option value="digital-file">Digital file</option>
+            <option value="print-a4">Print A4</option>
+            <option value="print-a3">Print A3</option>
+          </select>
+          <button type="button" class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card" data-id="art-004" data-name="Portrait Study" data-price="60" data-category="sketch" data-type="art">
+          <img src="images/art-004.jpg" alt="Charcoal portrait sketch" width="400" height="400">
+          <h3>Portrait Study</h3>
+          <p class="product-desc">Charcoal on paper, A3.</p>
+          <p class="price">GH₵60</p>
+          <label for="size-art-004">Size</label>
+          <select id="size-art-004" class="option-size">
+            <option value="original">Original (A3)</option>
+            <option value="print-a4">Print A4</option>
+          </select>
+          <button type="button" class="add-to-cart">Add to cart</button>
+        </article>
+
+      </div>
+
+      <p id="art-empty" hidden>No artwork matches your search. Try a different word or category.</p>
+    </section>
+
+    <section id="tshirts">
+      <h2>Art t-shirts</h2>
+      <p>Our own designs, printed on soft cotton shirts.</p>
+
+      <div class="product-grid" id="tshirt-grid">
+
+        <article class="product-card" data-id="tee-001" data-name="Wave Tee" data-price="25" data-type="tshirt">
+          <img src="images/tee-001.jpg" alt="T-shirt with a wave illustration" width="400" height="400">
+          <h3>Wave Tee</h3>
+          <p class="price">GH₵25</p>
+
+          <label for="tee-001-size">Size</label>
+          <select id="tee-001-size" class="option-size">
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+
+          <label for="tee-001-color">Shirt colour</label>
+          <select id="tee-001-color" class="option-color">
+            <option value="white">White</option>
+            <option value="black">Black</option>
+            <option value="navy">Navy</option>
+          </select>
+
+          <label for="tee-001-qty">Quantity</label>
+          <input type="number" id="tee-001-qty" class="option-qty" value="1" min="1" max="20">
+
+          <button type="button" class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card" data-id="tee-002" data-name="Abstract Face Tee" data-price="28" data-type="tshirt">
+          <img src="images/tee-002.jpg" alt="T-shirt with an abstract face illustration" width="400" height="400">
+          <h3>Abstract Face Tee</h3>
+          <p class="price">GH₵28</p>
+
+          <label for="tee-002-size">Size</label>
+          <select id="tee-002-size" class="option-size">
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+
+          <label for="tee-002-color">Shirt colour</label>
+          <select id="tee-002-color" class="option-color">
+            <option value="white">White</option>
+            <option value="black">Black</option>
+            <option value="grey">Grey</option>
+          </select>
+
+          <label for="tee-002-qty">Quantity</label>
+          <input type="number" id="tee-002-qty" class="option-qty" value="1" min="1" max="20">
+
+          <button type="button" class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card" data-id="tee-003" data-name="Botanical Tee" data-price="25" data-type="tshirt">
+          <img src="images/tee-003.jpg" alt="T-shirt with a botanical drawing" width="400" height="400">
+          <h3>Botanical Tee</h3>
+          <p class="price">GH₵25</p>
+
+          <label for="tee-003-size">Size</label>
+          <select id="tee-003-size" class="option-size">
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+
+          <label for="tee-003-color">Shirt colour</label>
+          <select id="tee-003-color" class="option-color">
+            <option value="white">White</option>
+            <option value="sand">Sand</option>
+            <option value="green">Green</option>
+          </select>
+
+          <label for="tee-003-qty">Quantity</label>
+          <input type="number" id="tee-003-qty" class="option-qty" value="1" min="1" max="20">
+
+          <button type="button" class="add-to-cart">Add to cart</button>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="pick-design">
+      <h2>Pick a design, choose an item</h2>
+      <p>Choose any design from our gallery and we'll print it on the item you want.</p>
+
+      <form id="pick-design-form">
+
+        <fieldset>
+          <legend>1. Choose a design</legend>
+          <div class="design-picker">
+
+            <label class="design-option">
+              <input type="radio" name="design" value="design-wave" data-design-name="Wave" required>
+              <img src="images/design-wave.jpg" alt="Wave design" width="200" height="200">
+              <span>Wave</span>
+            </label>
+
+            <label class="design-option">
+              <input type="radio" name="design" value="design-bloom" data-design-name="Neon Bloom">
+              <img src="images/design-bloom.jpg" alt="Neon Bloom design" width="200" height="200">
+              <span>Neon Bloom</span>
+            </label>
+
+            <label class="design-option">
+              <input type="radio" name="design" value="design-lines" data-design-name="City Lines">
+              <img src="images/design-lines.jpg" alt="City Lines design" width="200" height="200">
+              <span>City Lines</span>
+            </label>
+
+            <label class="design-option">
+              <input type="radio" name="design" value="design-botanical" data-design-name="Botanical">
+              <img src="images/design-botanical.jpg" alt="Botanical design" width="200" height="200">
+              <span>Botanical</span>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Choose an item</legend>
+
+          <label for="pick-item">Item</label>
+          <select id="pick-item" name="item" required>
+            <option value="" data-price="0">Select an item</option>
+            <option value="tshirt" data-price="25">T-shirt (GH₵25)</option>
+            <option value="hoodie" data-price="45">Hoodie (GH₵45)</option>
+            <option value="mug" data-price="15">Mug (GH₵15)</option>
+            <option value="tote" data-price="18">Tote bag (GH₵18)</option>
+            <option value="cushion" data-price="22">Cushion cover (GH₵22)</option>
+            <option value="poster" data-price="20">Poster (GH₵20)</option>
+          </select>
+
+          <label for="pick-size">Size (for clothing)</label>
+          <select id="pick-size" name="size">
+            <option value="n/a">Not applicable</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+
+          <label for="pick-color">Item colour</label>
+          <select id="pick-color" name="color">
+            <option value="white">White</option>
+            <option value="black">Black</option>
+            <option value="navy">Navy</option>
+            <option value="grey">Grey</option>
+          </select>
+
+          <label for="pick-qty">Quantity</label>
+          <input type="number" id="pick-qty" name="quantity" value="1" min="1" max="50">
+        </fieldset>
+
+        <p>Price: <strong id="pick-price">GH₵0</strong></p>
+        <button type="submit" class="btn btn-primary">Add to cart</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div id="cart-overlay" hidden></div>
+
+  <aside id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your cart</h2>
+      <button type="button" id="cart-close" aria-label="Close cart">Close</button>
+    </div>
+
+    <p id="cart-empty">Your cart is empty. Browse the shop to add something.</p>
+
+    <!-- JavaScript will fill this list. Each item should show: name, options (size, colour, design),
+         whether it is custom, quantity controls, price, and a remove button. -->
+    <ul id="cart-items"></ul>
+
+    <div class="cart-footer">
+      <p>Subtotal: <strong id="cart-subtotal">GH₵0.00</strong></p>
+      <p class="hint">Custom items with "quote required" are priced after we review your design.</p>
+      <button type="button" id="clear-cart" class="btn btn-secondary">Clear cart</button>
+      <button type="button" id="checkout-btn" class="btn btn-primary">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ================= CHECKOUT MODAL ================= -->
+  <dialog id="checkout-modal">
+    <form id="checkout-form" method="dialog">
+      <h2>Checkout</h2>
+
+      <label for="checkout-name">Full name</label>
+      <input type="text" id="checkout-name" name="name" autocomplete="name" required>
+
+      <label for="checkout-email">Email</label>
+      <input type="email" id="checkout-email" name="email" autocomplete="email" required>
+
+      <label for="checkout-phone">Phone</label>
+      <input type="tel" id="checkout-phone" name="phone" autocomplete="tel" required>
+
+      <label for="checkout-address">Delivery address</label>
+      <textarea id="checkout-address" name="address" rows="3" autocomplete="street-address" required></textarea>
+
+      <label for="checkout-notes">Order notes (optional)</label>
+      <textarea id="checkout-notes" name="notes" rows="2"></textarea>
+
+      <fieldset>
+        <legend>Payment method</legend>
+        <label><input type="radio" name="payment" value="mobile-money" checked> Mobile money</label>
+        <label><input type="radio" name="payment" value="card"> Card</label>
+        <label><input type="radio" name="payment" value="cash"> Pay on delivery</label>
+      </fieldset>
+
+      <p>Total: <strong id="checkout-total">GH₵0.00</strong></p>
+
+      <div class="button-group">
+        <button type="button" id="checkout-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Place order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast message shown when an item is added to the cart -->
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer id="site-footer">
+    <p>&copy; <span id="year">2026</span> STONE FRAME STUDIOS, Accra, Ghana</p>
+  </footer>
+
+</body>
+</html>

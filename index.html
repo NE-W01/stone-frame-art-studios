@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STONE FRAME STUDIOS | Art Prints, T-Shirts &amp; Custom Designs</title>
+  <meta name="description" content="Shop original art, order art t-shirts, and request custom designs on shirts, cars, and household items.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Our own files -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body id="page-home">
+<h1>STONE FRAME ART STUDIO</h1>
+  <header id="site-header">
+    <a href="index.html" class="logo">STONE FRAME STUDIOS</a>
+
+    <nav id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="custom-order.html">Personalized Orders</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <button id="cart-toggle" type="button" aria-label="Open cart">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+    <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section id="home">
+      <span class="blob blob-1" aria-hidden="true"></span>
+      <span class="blob blob-2" aria-hidden="true"></span>
+      <span class="blob blob-3" aria-hidden="true"></span>
+
+      <h1>Art you can hang, wear, and live with</h1>
+      <p>Buy original artwork, order art t-shirts, or tell us your idea and we'll put your design on shirts, cars, mugs, and more.</p>
+      <div class="button-group">
+        <a href="shop.html" class="btn btn-primary">Shop art</a>
+        <a href="custom-order.html" class="btn btn-secondary">Request a custom design</a>
+      </div>
+    </section>
+
+    <!-- ================= WHAT WE MAKE ================= -->
+    <section id="what-we-make">
+      <h2>What we make</h2>
+
+      <div class="make-grid">
+        <div class="make-card">
+          <h3>Original art</h3>
+          <p>Paintings, prints, digital pieces, and sketches made in our studio.</p>
+        </div>
+        <div class="make-card">
+          <h3>Art t-shirts</h3>
+          <p>Our own designs, printed on soft cotton shirts.</p>
+        </div>
+        <div class="make-card">
+          <h3>Made for you</h3>
+          <p>Send us your idea and we'll put it on shirts, cars, mugs, and household items.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div id="cart-overlay" hidden></div>
+
+  <aside id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your cart</h2>
+      <button type="button" id="cart-close" aria-label="Close cart">Close</button>
+    </div>
+
+    <p id="cart-empty">Your cart is empty. Browse the shop to add something.</p>
+
+    <!-- JavaScript will fill this list. Each item should show: name, options (size, colour, design),
+         whether it is custom, quantity controls, price, and a remove button. -->
+    <ul id="cart-items"></ul>
+
+    <div class="cart-footer">
+      <p>Subtotal: <strong id="cart-subtotal">GH₵0.00</strong></p>
+      <p class="hint">Custom items with "quote required" are priced after we review your design.</p>
+      <button type="button" id="clear-cart" class="btn btn-secondary">Clear cart</button>
+      <button type="button" id="checkout-btn" class="btn btn-primary">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ================= CHECKOUT MODAL ================= -->
+  <dialog id="checkout-modal">
+    <form id="checkout-form" method="dialog">
+      <h2>Checkout</h2>
+
+      <label for="checkout-name">Full name</label>
+      <input type="text" id="checkout-name" name="name" autocomplete="name" required>
+
+      <label for="checkout-email">Email</label>
+      <input type="email" id="checkout-email" name="email" autocomplete="email" required>
+
+      <label for="checkout-phone">Phone</label>
+      <input type="tel" id="checkout-phone" name="phone" autocomplete="tel" required>
+
+      <label for="checkout-address">Delivery address</label>
+      <textarea id="checkout-address" name="address" rows="3" autocomplete="street-address" required></textarea>
+
+      <label for="checkout-notes">Order notes (optional)</label>
+      <textarea id="checkout-notes" name="notes" rows="2"></textarea>
+
+      <fieldset>
+        <legend>Payment method</legend>
+        <label><input type="radio" name="payment" value="mobile-money" checked> Mobile money</label>
+        <label><input type="radio" name="payment" value="card"> Card</label>
+        <label><input type="radio" name="payment" value="cash"> Pay on delivery</label>
+      </fieldset>
+
+      <p>Total: <strong id="checkout-total">GH₵0.00</strong></p>
+
+      <div class="button-group">
+        <button type="button" id="checkout-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Place order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast message shown when an item is added to the cart -->
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer id="site-footer">
+    <p>&copy; <span id="year">2026</span> STONE FRAME STUDIOS, Accra, Ghana</p>
+  </footer>
+
+</body>
+</html>

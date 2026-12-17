@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Orders | Your Art Studio</title>
+  <meta name="description" content="Request your own design on t-shirts, cars, and household items. Upload your artwork or describe your idea.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Our own files -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body id="page-custom">
+
+  <header id="site-header">
+    <a href="index.html" class="logo">Your Art Studio</a>
+
+    <nav id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="custom-order.html" aria-current="page">Custom Orders</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <button id="cart-toggle" type="button" aria-label="Open cart">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+    <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  </header>
+
+  <main id="main">
+
+    <section id="custom-intro">
+      <h1>Custom orders</h1>
+    </section>
+
+    <section id="custom-order">
+      <h2>Request a custom design</h2>
+      <p>Have your own idea or artwork? Upload it or describe it, and we'll put it on shirts, cars, and household items. You can add the request to your cart or send it as a quote request.</p>
+
+      <form id="custom-order-form" enctype="multipart/form-data">
+
+        <fieldset>
+          <legend>What do you want your design on?</legend>
+
+          <label for="custom-item">Item type</label>
+          <select id="custom-item" name="item_type" required>
+            <option value="">Select an item type</option>
+            <optgroup label="Clothing">
+              <option value="tshirt" data-price="30">T-shirt (from GH₵30)</option>
+              <option value="hoodie" data-price="50">Hoodie (from GH₵50)</option>
+              <option value="cap" data-price="20">Cap (from GH₵20)</option>
+            </optgroup>
+            <optgroup label="Vehicles">
+              <option value="car-decal" data-price="60">Car decal or sticker (from GH₵60)</option>
+              <option value="car-wrap" data-price="0">Partial or full car wrap (quote required)</option>
+              <option value="helmet" data-price="70">Helmet (from GH₵70)</option>
+            </optgroup>
+            <optgroup label="Household items">
+              <option value="mug" data-price="18">Mug (from GH₵18)</option>
+              <option value="cushion" data-price="25">Cushion cover (from GH₵25)</option>
+              <option value="wall-art" data-price="40">Wall art or mural panel (from GH₵40)</option>
+              <option value="phone-case" data-price="20">Phone case (from GH₵20)</option>
+              <option value="other-household" data-price="0">Other household item (quote required)</option>
+            </optgroup>
+          </select>
+
+          <label for="custom-item-details">Item details (model, size, colour)</label>
+          <input type="text" id="custom-item-details" name="item_details" placeholder="Example: Toyota Corolla 2015, driver-side door">
+
+          <label for="custom-qty">Quantity</label>
+          <input type="number" id="custom-qty" name="quantity" value="1" min="1" max="100">
+        </fieldset>
+
+        <fieldset>
+          <legend>Your design</legend>
+
+          <label for="custom-upload">Upload your design or reference image</label>
+          <input type="file" id="custom-upload" name="design_file" accept="image/*,.pdf">
+          <p class="hint">PNG, JPG, or PDF. Maximum 10 MB.</p>
+          <img id="custom-preview" alt="Preview of your uploaded design" hidden>
+
+          <label for="custom-description">Describe your idea</label>
+          <textarea id="custom-description" name="description" rows="5" placeholder="Tell us about colours, style, text, and placement." required></textarea>
+
+          <label for="custom-text">Text to print (optional)</label>
+          <input type="text" id="custom-text" name="print_text" placeholder="Name, slogan, or message">
+
+          <label for="custom-deadline">Needed by (optional)</label>
+          <input type="date" id="custom-deadline" name="deadline">
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+
+          <label for="custom-name">Full name</label>
+          <input type="text" id="custom-name" name="name" autocomplete="name" required>
+
+          <label for="custom-email">Email</label>
+          <input type="email" id="custom-email" name="email" autocomplete="email" required>
+
+          <label for="custom-phone">Phone (optional)</label>
+          <input type="tel" id="custom-phone" name="phone" autocomplete="tel">
+        </fieldset>
+
+        <div class="button-group">
+          <button type="button" id="custom-add-to-cart" class="btn btn-primary">Add to cart</button>
+          <button type="submit" id="custom-request-quote" class="btn btn-secondary">Request a quote</button>
+        </div>
+
+        <p id="custom-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="how-it-works">
+      <h2>How custom orders work</h2>
+      <ol>
+        <li>Send us your idea or upload your design.</li>
+        <li>We reply with a mock-up and a price.</li>
+        <li>You approve the design and pay.</li>
+        <li>We make your item and deliver it.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div id="cart-overlay" hidden></div>
+
+  <aside id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your cart</h2>
+      <button type="button" id="cart-close" aria-label="Close cart">Close</button>
+    </div>
+
+    <p id="cart-empty">Your cart is empty. Browse the shop to add something.</p>
+
+    <!-- JavaScript will fill this list. Each item should show: name, options (size, colour, design),
+         whether it is custom, quantity controls, price, and a remove button. -->
+    <ul id="cart-items"></ul>
+
+    <div class="cart-footer">
+      <p>Subtotal: <strong id="cart-subtotal">GH₵0.00</strong></p>
+      <p class="hint">Custom items with "quote required" are priced after we review your design.</p>
+      <button type="button" id="clear-cart" class="btn btn-secondary">Clear cart</button>
+      <button type="button" id="checkout-btn" class="btn btn-primary">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ================= CHECKOUT MODAL ================= -->
+  <dialog id="checkout-modal">
+    <form id="checkout-form" method="dialog">
+      <h2>Checkout</h2>
+
+      <label for="checkout-name">Full name</label>
+      <input type="text" id="checkout-name" name="name" autocomplete="name" required>
+
+      <label for="checkout-email">Email</label>
+      <input type="email" id="checkout-email" name="email" autocomplete="email" required>
+
+      <label for="checkout-phone">Phone</label>
+      <input type="tel" id="checkout-phone" name="phone" autocomplete="tel" required>
+
+      <label for="checkout-address">Delivery address</label>
+      <textarea id="checkout-address" name="address" rows="3" autocomplete="street-address" required></textarea>
+
+      <label for="checkout-notes">Order notes (optional)</label>
+      <textarea id="checkout-notes" name="notes" rows="2"></textarea>
+
+      <fieldset>
+        <legend>Payment method</legend>
+        <label><input type="radio" name="payment" value="mobile-money" checked> Mobile money</label>
+        <label><input type="radio" name="payment" value="card"> Card</label>
+        <label><input type="radio" name="payment" value="cash"> Pay on delivery</label>
+      </fieldset>
+
+      <p>Total: <strong id="checkout-total">GH₵0.00</strong></p>
+
+      <div class="button-group">
+        <button type="button" id="checkout-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Place order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast message shown when an item is added to the cart -->
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer id="site-footer">
+    <p>&copy; <span id="year">2026</span> Your Art Studio, Accra, Ghana</p>
+  </footer>
+
+</body>
+</html>
